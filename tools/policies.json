@@ -1,0 +1,14 @@
+{
+  "_about": "The approved security policies and page openings. tools/check_site.py and tools/browser_check.mjs both read this file; the site generator keeps its own copy, so a policy only changes when both are changed on purpose.",
+  "csp": {
+    "page": "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
+    "challenge": "default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'",
+    "game": "default-src 'none'; script-src '{sha}'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; base-uri 'none'; form-action 'none'"
+  },
+  "referrer": "strict-origin-when-cross-origin",
+  "viewport": {
+    "page": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "challenge": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "game": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  }
+}

@@ -1,0 +1,37 @@
+# Once a week: re-runs every check and confirms the live site is still exactly what this repository holds,
+# so a problem on GitHub's side, or anything changed behind our back, shows up as a failed run.
+name: Weekly live check
+
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: weekly-live-check
+  cancel-in-progress: true
+
+jobs:
+  live:
+    name: Live site and checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Security policy, links, legal details, secrets
+        run: python3 tools/check_site.py site
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Hostile addresses against the challenge page
+        run: node tools/test_challenge.mjs site/c.js
+      - name: Every page as a real browser sees it
+        run: node tools/browser_check.mjs site
+      - name: Every live file matches this repository
+        run: python3 tools/check_live.py site

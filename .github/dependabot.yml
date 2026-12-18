@@ -1,0 +1,11 @@
+# Proposes updates to the pinned GitHub Actions once a month, as pull requests. Nothing changes until one is merged,
+# and each proposal runs the full website checks first.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7   # never propose a release less than a week old, in case it turns out to be compromised
+    open-pull-requests-limit: 3
